@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dobby Writer Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <!-- Header -->
+    <header class="options-header">
+      <div class="header-content">
+        <div class="logo-section">
+          <img src="../assets/dobby-logo-placeholder.png" alt="Dobby Logo" class="dobby-logo">
+          <div class="header-text">
+            <h1>Dobby Writer Settings</h1>
+            <p>Configure your AI writing assistant</p>
+          </div>
+        </div>
+        <div class="version-info">
+          <span class="version-badge">v1.0.0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="options-main">
+      <!-- API Configuration -->
+      <section class="settings-section">
+        <div class="section-header">
+          <h2>🔑 API Configuration</h2>
+          <p>Configure your Fireworks AI API settings</p>
+        </div>
+        
+        <div class="setting-group">
+          <div class="setting-item">
+            <label class="setting-label">
+              <span class="label-text">API Source</span>
+              <span class="label-description">Choose between default Dobby API or your custom key</span>
+            </label>
+            <select id="apiSource" class="setting-select">
+              <option value="default">Default Dobby API</option>
+              <option value="custom">Custom API Key</option>
+            </select>
+          </div>
+
+          <div class="setting-item" id="customApiSection" style="display: none;">
+            <label class="setting-label">
+              <span class="label-text">Custom API Key</span>
+              <span class="label-description">Enter your Fireworks AI API key</span>
+            </label>
+            <div class="input-group">
+              <input type="password" id="customApiKey" class="setting-input" placeholder="fw_...">
+              <button type="button" id="toggleApiKey" class="toggle-btn">👁️</button>
+            </div>
+            <div class="setting-help">
+              <a href="https://fireworks.ai/api-keys" target="_blank">Get your API key from Fireworks AI</a>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              <span class="label-text">API Status</span>
+            </label>
+            <div class="status-indicator" id="apiStatus">
+              <span class="status-dot"></span>
+              <span class="status-text">Checking...</span>
+              <button id="testApiBtn" class="test-btn">Test Connection</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Configuration -->
+      <section class="settings-section">
+        <div class="section-header">
+          <h2>⚡ Features</h2>
+          <p>Configure Dobby features</p>
+        </div>
+        
+        <div class="setting-group">
+          <div class="setting-item">
+            <label class="setting-label">
+              <span class="label-text">Floating Chatbox</span>
+              <span class="label-description">Show AI chatbox on bottom right of pages</span>
+            </label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="chatboxToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Site Management -->
+      <section class="settings-section">
+        <div class="section-header">
+          <h2>🌐 Site Management</h2>
+          <p>Control which websites Dobby is active on</p>
+        </div>
+        
+        <div class="setting-group">
+          <div class="setting-item">
+            <label class="setting-label">
+              <span class="label-text">Global Toggle</span>
+              <span class="label-description">Enable/disable Dobby on all websites</span>
+            </label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="globalToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              <span class="label-text">Disabled Sites</span>
+              <span class="label-description">Websites where Dobby is disabled</span>
+            </label>
+            <div class="disabled-sites-container">
+              <div id="disabledSitesList" class="disabled-sites-list">
+                <!-- Dynamically populated -->
+              </div>
+              <div class="add-site-form">
+                <input type="text" id="newSiteInput" class="setting-input" placeholder="example.com">
+                <button id="addSiteBtn" class="add-btn">Add Site</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics -->
+      <section class="settings-section">
+        <div class="section-header">
+          <h2>📊 Statistics</h2>
+          <p>Your Dobby usage statistics</p>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="totalTexts">0</div>
+            <div class="stat-label">Texts Improved</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalWords">0</div>
+            <div class="stat-label">Words Enhanced</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="timeSaved">0</div>
+            <div class="stat-label">Minutes Saved</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="favoriteAction">-</div>
+            <div class="stat-label">Favorite Action</div>
+          </div>
+        </div>
+        
+        <div class="stats-actions">
+          <button id="resetStatsBtn" class="danger-btn">Reset Statistics</button>
+          <button id="exportStatsBtn" class="secondary-btn">Export Data</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="options-footer">
+      <div class="footer-content">
+        <div class="footer-actions">
+          <button id="saveBtn" class="primary-btn">Save Settings</button>
+          <button id="resetBtn" class="secondary-btn">Reset to Defaults</button>
+        </div>
+        <div class="footer-info">
+          <p>Made with ❤️ by <a href="https://x.com/0xMoei" target="_blank" rel="noopener noreferrer" style="color: #EF4D32; text-decoration: none; font-weight: 600;">0xMoei</a></p>
+          <div class="footer-links">
+            <a href="#" id="helpLink">Help</a>
+            <a href="#" id="privacyLink">Privacy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
+

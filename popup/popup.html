@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dobby Writer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header with smaller buttons -->
+    <div class="popup-header">
+      <div class="header-left">
+        <img src="../assets/dobby32.png" alt="Dobby" class="dobby-logo-small">
+        <h1 class="popup-title">Dobby Writer</h1>
+      </div>
+      <div class="header-buttons">
+        <button id="helpBtn" class="header-btn" title="Help">
+          <span class="header-btn-icon">❓</span>
+        </button>
+        <button id="openOptions" class="header-btn" title="Settings">
+          <span class="header-btn-icon">⚙️</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-section">
+      <div class="stat-item">
+        <span class="stat-number" id="textsProcessed">0</span>
+        <span class="stat-label">Texts Improved</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="wordsProcessed">0</span>
+        <span class="stat-label">Words Enhanced</span>
+      </div>
+    </div>
+
+    <!-- Global Toggle -->
+    <div class="global-toggle-section">
+      <div class="toggle-info">
+        <span class="toggle-label">Enable Globally</span>
+        <span class="toggle-description">Enable Dobby on all websites</span>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="globalToggle" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Current Site Toggle -->
+    <div class="site-toggle-section">
+      <div class="toggle-info">
+        <span class="toggle-label">Enable for this site</span>
+        <span class="current-site" id="currentSite">Loading...</span>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="siteToggle" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Quick Actions in a compact box -->
+    <div class="quick-actions-box">
+      <h3>Quick Actions</h3>
+      <div class="actions-grid-compact">
+        <button class="action-btn-compact" data-action="improve" title="Improve Text">
+          <span class="action-icon">✨</span>
+        </button>
+        <button class="action-btn-compact" data-action="expand" title="Expand">
+          <span class="action-icon">📝</span>
+        </button>
+        <button class="action-btn-compact" data-action="shorten" title="Shorten">
+          <span class="action-icon">✂️</span>
+        </button>
+        <button class="action-btn-compact" data-action="tone" title="Change Tone">
+          <span class="action-icon">🎭</span>
+        </button>
+        <button class="action-btn-compact" data-action="copy-pasta" title="Copy-Pasta">
+          <span class="action-icon">🍝</span>
+        </button>
+        <button class="action-btn-compact" data-action="bullets" title="Bullet Points">
+          <span class="action-icon">📋</span>
+        </button>
+      </div>
+      <p class="quick-actions-hint">Select text on any page and press Tab to use these actions</p>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot"></span>
+        <span class="status-text">Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

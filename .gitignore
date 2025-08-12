@@ -1,0 +1,22 @@
+# Node and tooling
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Build outputs
+/dist/
+/build/
+*.zip
+*.crx
+
+# Secrets and env
+.env
+.env.*
+secrets*.json
+*.pem
+*.p12
+*.pfx
+
+# IDE/editor
+.vscode/
+.idea/ 
