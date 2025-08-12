@@ -2,6 +2,12 @@
 
 Dobby Writer is a browser extension that helps you write better with AI assistance. Select any text on any webpage and enhance it instantly with various writing improvements.
 
+## Builders: Default API key
+- This repo does not include a default API key.
+- If you want a default key in your build (not recommended for public repos):
+  - In `background/background.js`, set `this.defaultApiKey = 'fw_...'`.
+  - Users can still override with a custom key in Settings.
+
 ## ✨ Features
 
 ### Core Features
@@ -70,12 +76,6 @@ Note (open-source build): This repository does not include a default API key. To
 - All processing happens in real-time
 - Your API key (if custom) is stored locally
 
-### Builders: Default API key
-- This repo does not include a default API key.
-- If you want a default key in your build (not recommended for public repos):
-  - In `background/background.js`, set `this.defaultApiKey = 'fw_...'`.
-  - Users can still override with a custom key in Settings.
-
 ## 🛠️ Technical Details
 
 ### Technologies Used
@@ -87,7 +87,6 @@ Note (open-source build): This repository does not include a default API key. To
 ### Permissions Required
 - `activeTab`: To read selected text
 - `storage`: To save settings
-- `scripting`: To inject content scripts
 - `contextMenus`: For right-click menu
 
 ## 📝 Changelog
